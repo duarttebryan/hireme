@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>HireMe — Your Career Starts Here</title>
+<style>
+:root{--bg:#f4f6fa;--navy:#101827;--blue:#4169e1;--muted:#778196;--line:#e8ebf1;--white:#fff;--green:#15966a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.layout{min-height:100vh}
+.sidebar{background:var(--navy);color:white;padding:24px 18px;position:fixed;inset:0 auto 0 0;width:235px;display:flex;flex-direction:column;z-index:5}
+.brand{font-size:25px;font-weight:850;letter-spacing:-1px;margin:8px 8px 38px}
+.brand span{color:#8da7ff}
+.nav-label{font-size:10px;color:#8792a7;letter-spacing:1.5px;margin:0 10px 12px}
+.nav button{width:100%;border:0;background:transparent;color:#c1c9d8;text-align:left;padding:13px 12px;border-radius:9px;margin:3px 0;font-size:14px}
+.nav button.active,.nav button:hover{background:#26334b;color:white}
+.side-bottom{margin-top:auto;color:#aab4c6;font-size:12px;line-height:1.6;padding:10px}
+main{margin-left:235px;padding:30px;max-width:1450px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}
+.top h1{font-size:27px;margin:0;letter-spacing:-.8px}
+.sub{color:var(--muted);font-size:13px;margin-top:7px}
+.avatar{background:#e4eaff;color:#3457c7;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-weight:800}
+.panel{display:none}.panel.active{display:block}
+.hero{background:linear-gradient(115deg,#182b50,#3559a7);color:white;border-radius:17px;padding:27px;margin-bottom:22px}
+.hero h2{font-size:25px;margin:0 0 9px}.hero p{color:#d7e0f5;margin:0;line-height:1.6;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.card,.section{background:white;border:1px solid var(--line);border-radius:13px;padding:19px}
+.stat-label{font-size:12px;color:var(--muted)}.stat-number{font-size:28px;font-weight:800;margin-top:10px}
+.section{margin-bottom:18px}.section h3{margin:0 0 16px;font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quick button{padding:14px;background:#f4f6ff;border:1px solid #e7eaff;border-radius:10px;color:#3457c7;text-align:left;font-weight:650}
+.quick small{display:block;color:var(--muted);font-weight:400;margin-top:5px}
+.field{margin-bottom:14px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #dfe4ed;border-radius:8px;background:white;outline:none}
+.field textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:11px 16px;font-weight:700;font-size:13px}
+.btn.secondary{background:#edf1ff;color:#3457c7}
+.btn.danger{background:#fff0f0;color:#bc4141}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:11px}
+.tag{background:#edf1ff;color:#3457c7;padding:5px 8px;border-radius:20px;font-size:11px}
+.empty{color:var(--muted);font-size:13px;padding:14px 0}
+.question{font-size:18px;font-weight:700;line-height:1.5;margin:10px 0 18px}
+.progress{height:7px;background:#edf0f5;border-radius:9px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:var(--blue);width:0}
+.checkrow{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.checkrow input{width:17px;height:17px}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.resume-preview{background:#fff;border:1px solid var(--line);padding:24px;min-height:260px;line-height:1.6}
+.resume-preview h2{margin:0}.resume-preview h4{border-bottom:1px solid var(--line);padding-bottom:5px}
+.mobilebar{display:none}
+@media(max-width:850px){
+.sidebar{width:190px}main{margin-left:190px;padding:22px}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.sidebar{position:fixed;inset:auto 0 0;width:100%;height:auto;padding:7px;background:#101827}
+.brand,.nav-label,.side-bottom{display:none}
+.nav{display:flex;justify-content:space-around}
+.nav button{font-size:10px;text-align:center;padding:11px 4px;margin:0}
+main{margin:0;padding:20px 14px 90px}
+.top h1{font-size:23px}
+.hero{padding:21px}
+.hero h2{font-size:22px}
+.stats{gap:9px}
+.card{padding:14px}
+.stat-number{font-size:24px}
+.grid2{grid-template-columns:1fr}
+table{font-size:11px}
+th,td{padding:9px 5px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">Hire<span>Me.</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">⌂ Dashboard</button>
+    <button data-page="resume">▤ Resume</button>
+    <button data-page="applications">▣ Applications</button>
+    <button data-page="interview">◎ Interview coach</button>
+    <button data-page="plan">✓ Daily plan</button>
+  </nav>
+  <div class="side-bottom">Your next opportunity starts here.<br>HireMe © 2026</div>
+</aside>
+
+<main>
+<header class="top">
+  <div><h1 id="pageTitle">Dashboard</h1><div class="sub">Your career journey, organized.</div></div>
+  <div class="avatar" id="avatar">H</div>
+</header>
+
+<section class="panel active" id="dashboard">
+  <div class="hero">
+    <h2>Your next opportunity starts here.</h2>
+    <p>Build your resume, organize your applications, and prepare to make your next move.</p>
+  </div>
+  <div class="stats">
+    <div class="card"><div class="stat-label">Applications</div><div class="stat-number" id="total">0</div></div>
+    <div class="card"><div class="stat-label">Interviews</div><div class="stat-number" id="interviews">0</div></div>
+    <div class="card"><div class="stat-label">Offers</div><div class="stat-number" id="offers">0</div></div>
+    <div class="card"><div class="stat-label">Tasks completed</div><div class="stat-number" id="tasksDone">0</div></div>
+  </div>
+  <div class="grid2">
+    <div class="section">
+      <h3>Quick actions</h3>
+      <div class="quick">
+        <button onclick="showPage('resume')">Build resume<small>Create your professional profile</small></button>
+        <button onclick="showPage('applications')">Track a job<small>Organize your applications</small></button>
+        <button onclick="showPage('interview')">Practice interview<small>Prepare your answers</small></button>
+        <button onclick="showPage('plan')">View daily plan<small>Stay consistent</small></button>
+      </div>
+    </div>
+    <div class="section">
+      <h3>Recent applications</h3>
+      <div id="recent" class="empty">Your applications will appear here.</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="resume">
+  <div class="section">
+    <h3>Resume builder</h3>
+    <p class="note">Enter your details to create a simple professional resume. Your information stays in this browser on this device.</p>
+    <div class="field"><label>Full name</label><input id="rName" placeholder="Your name"></div>
+    <div class="field"><label>Email</label><input id="rEmail" type="email" placeholder="you@example.com"></div>
+    <div class="field"><label>Phone</label><input id="rPhone" placeholder="Phone number"></div>
+    <div class="field"><label>Professional summary</label><textarea id="rSummary" placeholder="Describe your experience and strengths..."></textarea></div>
+    <div class="field"><label>Work experience</label><textarea id="rExperience" placeholder="Role, company, dates, and achievements..."></textarea></div>
+    <div class="field"><label>Education</label><textarea id="rEducation" placeholder="School, qualification, graduation year..."></textarea></div>
+    <div class="field"><label>Skills</label><textarea id="rSkills" placeholder="Your relevant skills..."></textarea></div>
+    <div class="actions"><button class="btn" onclick="saveResume()">Save resume</button><button class="btn secondary" onclick="printResume()">Download / Print PDF</button></div>
+  </div>
+  <div class="section"><h3>Resume preview</h3><div class="resume-preview" id="preview"><p class="empty">Your resume preview will appear here after you save it.</p></div></div>
+</section>
+
+<section class="panel" id="applications">
+  <div class="section">
+    <h3>Add an application</h3>
+    <div class="grid2">
+      <div class="field"><label>Job title</label><input id="jobTitle" placeholder="e.g. Sales Associate"></div>
+      <div class="field"><label>Company</label><input id="company" placeholder="Company name"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Location</label><input id="location" placeholder="City or remote"></div>
+      <div class="field"><label>Status</label><select id="status"><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Saved</option></select></div>
+    </div>
+    <button class="btn" onclick="addJob()">Add application</button>
+  </div>
+  <div class="section">
+    <h3>Your applications</h3>
+    <div style="overflow-x:auto"><table><thead><tr><th>Position</th><th>Company</th><th>Status</th><th></th></tr></thead><tbody id="jobRows"></tbody></table></div>
+    <div class="empty" id="noJobs">No applications yet. Add your first one above.</div>
+  </div>
+</section>
+
+<section class="panel" id="interview">
+  <div class="section">
+    <h3>Interview practice</h3>
+    <p class="note">Practice answering these common interview questions out loud or write your answer below.</p>
+    <div class="progress"><div id="questionProgress"></div></div>
+    <div class="sub" id="questionCount">Question 1 of 6</div>
+    <div class="question" id="questionText"></div>
+    <div class="field"><label>Your practice answer</label><textarea id="answer" placeholder="Write your answer here..."></textarea></div>
+    <div class="actions"><button class="btn secondary" onclick="previousQuestion()">Previous</button><button class="btn" onclick="nextQuestion()">Next question</button></div>
+  </div>
+  <div class="section">
+    <h3>Interview tip</h3>
+    <p class="note">Use the STAR method: describe the Situation, Task, Action, and Result. Give specific examples instead of vague claims.</p>
+  </div>
+</section>
+
+<section class="panel" id="plan">
+  <div class="section">
+    <h3>Your daily job-search plan</h3>
+    <p class="note">Check off tasks as you complete them. Your progress is saved on this device.</p>
+    <div id="taskList"></div>
+    <div class="progress"><div id="taskProgress"></div></div>
+    <div class="sub" id="taskCount">0 of 5 completed</div>
+    <button class="btn secondary" style="margin-top:15px" onclick="resetTasks()">Reset daily checklist</button>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const put=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+let jobs=get("hm_jobs",[]);
+let tasks=get("hm_tasks",[false,false,false,false,false]);
+let resume=get("hm_resume",{});
+const questions=[
+"Tell me about yourself.",
+"What are your greatest strengths?",
+"Why do you want to work here?",
+"Tell me about a challenge you overcame.",
+"How do you handle pressure or difficult situations?",
+"Why should we hire you?"
+];
+let qIndex=0;
+
+function showPage(page){
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const names={dashboard:"Dashboard",resume:"Resume builder",applications:"Applications",interview:"Interview coach",plan:"Daily plan"};
+ document.getElementById("pageTitle").textContent=names[page];
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+function render(){
+ document.getElementById("total").textContent=jobs.length;
+ document.getElementById("interviews").textContent=jobs.filter(j=>j.status==="Interview").length;
+ document.getElementById("offers").textContent=jobs.filter(j=>j.status==="Offer").length;
+ document.getElementById("tasksDone").textContent=tasks.filter(Boolean).length;
+ const recent=document.getElementById("recent");
+ recent.innerHTML=jobs.length?jobs.slice(-3).reverse().map(j=>`<p><b>${escapeHTML(j.title)}</b><br><span class="note">${escapeHTML(j.company)} · ${escapeHTML(j.status)}</span></p>`).join(""):'<div class="empty">Your applications will appear here.</div>';
+ const rows=document.getElementById("jobRows");
+ rows.innerHTML=jobs.map((j,i)=>`<tr><td>${escapeHTML(j.title)}</td><td>${escapeHTML(j.company)}</td><td><select aria-label="Change status" onchange="changeStatus(${i},this.value)">${["Applied","Interview","Offer","Rejected","Saved"].map(s=>`<option ${j.status===s?"selected":""}>${s}</option>`).join("")}</select></td><td><button class="btn danger" onclick="deleteJob(${i})">Delete</button></td></tr>`).join("");
+ document.getElementById("noJobs").style.display=jobs.length?"none":"block";
+ renderTasks();
+}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addJob(){
+ const title=document.getElementById("jobTitle").value.trim(),company=document.getElementById("company").value.trim();
+ if(!title||!company){alert("Please enter a job title and company.");return;}
+ jobs.push({title,company,location:document.getElementById("location").value.trim(),status:document.getElementById("status").value});
+ put("hm_jobs",jobs);
+ ["jobTitle","company","location"].forEach(id=>document.getElementById(id).value="");
+ render();
+}
+function changeStatus(i,status){jobs[i].status=status;put("hm_jobs",jobs);render();}
+function deleteJob(i){if(confirm("Delete this application?")){jobs.splice(i,1);put("hm_jobs",jobs);render();}}
+
+function saveResume(){
+ const ids=["rName","rEmail","rPhone","rSummary","rExperience","rEducation","rSkills"];
+ ids.forEach(id=>resume[id]=document.getElementById(id).value);
+ put("hm_resume",resume);renderResume();
+ alert("Resume saved on this device!");
+}
+function renderResume(){
+ ["rName","rEmail","rPhone","rSummary","rExperience","rEducation","rSkills"].forEach(id=>{document.getElementById(id).value=resume[id]||""});
+ const p=document.getElementById("preview");
+ if(!resume.rName){p.innerHTML='<p class="empty">Add your details to see your resume.</p>';return;}
+ p.innerHTML=`<h2>${escapeHTML(resume.rName)}</h2><p>${escapeHTML(resume.rEmail||"")} ${resume.rPhone?" · "+escapeHTML(resume.rPhone):""}</p><h4>Professional summary</h4><p>${escapeHTML(resume.rSummary||"")}</p><h4>Experience</h4><p>${escapeHTML(resume.rExperience||"")}</p><h4>Education</h4><p>${escapeHTML(resume.rEducation||"")}</p><h4>Skills</h4><p>${escapeHTML(resume.rSkills||"")}</p>`;
+}
+function printResume(){
+ if(!resume.rName){alert("Save your resume first.");return;}
+ const w=window.open("","_blank");
+ if(!w){alert("Allow pop-ups to print your resume.");return;}
+ w.document.write(`<html><head><title>Resume - ${escapeHTML(resume.rName)}</title><style>body{font-family:Arial,sans-serif;padding:40px;line-height:1.6;color:#172033}h2{margin-bottom:0}h4{border-bottom:1px solid #ddd;padding-bottom:5px;margin-bottom:8px}</style></head><body>${document.getElementById("preview").innerHTML}</body></html>`);
+ w.document.close();w.print();
+}
+function renderQuestion(){
+ document.getElementById("questionText").textContent=questions[qIndex];
+ document.getElementById("questionCount").textContent=`Question ${qIndex+1} of ${questions.length}`;
+ document.getElementById("questionProgress").style.width=((qIndex+1)/questions.length*100)+"%";
+ document.getElementById("answer").value=get("hm_answer_"+qIndex,"");
+}
+function nextQuestion(){
+ put("hm_answer_"+qIndex,document.getElementById("answer").value);
+ qIndex=(qIndex+1)%questions.length;renderQuestion();
+}
+function previousQuestion(){
+ put("hm_answer_"+qIndex,document.getElementById("answer").value);
+ qIndex=(qIndex-1+questions.length)%questions.length;renderQuestion();
+}
+function renderTasks(){
+ const labels=["Find three relevant job openings","Apply to at least one position","Improve one part of your resume","Practice interview answers","Follow up on an existing application"];
+ document.getElementById("taskList").innerHTML=labels.map((label,i)=>`<label class="checkrow"><input type="checkbox" ${tasks[i]?"checked":""} onchange="toggleTask(${i},this.checked)"><span>${label}</span></label>`).join("");
+ const done=tasks.filter(Boolean).length;
+ document.getElementById("taskProgress").style.width=(done/tasks.length*100)+"%";
+ document.getElementById("taskCount").textContent=`${done} of ${tasks.length} completed`;
+}
+function toggleTask(i,value){tasks[i]=value;put("hm_tasks",tasks);render();}
+function resetTasks(){tasks=[false,false,false,false,false];put("hm_tasks",tasks);render();}
+render();renderResume();renderQuestion();
+if(resume.rName)document.getElementById("avatar").textContent=resume.rName.trim()[0].toUpperCase();
+</script>
+</body>
+</html>
